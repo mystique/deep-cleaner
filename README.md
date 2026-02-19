@@ -24,8 +24,8 @@ A cross-platform desktop application for scanning and cleaning unnecessary files
 | Layer | Technology |
 |---|---|
 | Desktop framework | [Tauri v2](https://tauri.app/) |
-| Frontend bundler | [Vite v5](https://vitejs.dev/) |
-| Styling | [Tailwind CSS v3](https://tailwindcss.com/) |
+| Frontend bundler | [Vite v7](https://vitejs.dev/) |
+| Styling | [Tailwind CSS v4](https://tailwindcss.com/) |
 | Backend | [Rust](https://www.rust-lang.org/) |
 | UI logic | Vanilla JavaScript (ES modules) |
 
@@ -85,8 +85,7 @@ deep-cleaner/
 │   ├── Cargo.toml       # Rust dependencies
 │   └── tauri.conf.json  # Tauri window & bundle configuration
 ├── index.html           # App shell and UI structure
-├── vite.config.js       # Vite configuration
-├── tailwind.config.js   # Tailwind configuration
+├── vite.config.js       # Vite + Tailwind CSS v4 configuration
 └── package.json         # Node scripts and dependencies
 ```
 
