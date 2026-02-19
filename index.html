@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deep Cleaner</title>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <div class="h-screen w-screen overflow-hidden">
+      <header
+        class="grid h-[46px] select-none grid-cols-[140px_1fr_140px] items-center border-b border-slate-900/10 bg-gradient-to-b from-[rgba(255,255,255,0.92)] to-[rgba(246,246,244,0.9)]"
+      >
+        <div class="flex items-center gap-[9px] pl-4">
+          <button id="btn-close" class="traffic red" type="button" aria-label="Close window"></button>
+          <button id="btn-minimize" class="traffic yellow" type="button" aria-label="Minimize window"></button>
+          <button id="btn-maximize" class="traffic green" type="button" aria-label="Maximize window"></button>
+        </div>
+        <div id="titlebar-drag" class="grid h-full w-full place-items-center">
+          <span class="text-[13px] font-semibold tracking-[0.01em] text-slate-800/80">Deep Cleaner</span>
+        </div>
+        <div></div>
+      </header>
+
+      <main class="h-[calc(100%-46px)] p-4">
+        <section class="flex h-full min-h-0 flex-col gap-3">
+          <div
+            class="flex items-center justify-between rounded-lg border border-slate-900/12 bg-white/86 px-3 py-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.75)]"
+          >
+            <div class="flex items-center gap-2.5">
+              <img
+                src="./src-tauri/icons/icon.ico"
+                alt="Deep Cleaner icon"
+                class="h-9 w-9 rounded-md bg-white object-cover"
+              />
+              <div class="text-lg font-semibold text-slate-800">Deep Cleaner</div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" aria-label="Settings" class="topbar-icon-button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="topbar-icon-svg">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path
+                    d="M12 2v2m0 16v2m10-10h-2M4 12H2m17.07-7.07-1.41 1.41M6.34 17.66l-1.41 1.41m0-14.14 1.41 1.41m11.32 11.32 1.41 1.41"
+                  ></path>
+                </svg>
+              </button>
+
+              <button type="button" aria-label="Language" class="topbar-icon-button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="topbar-icon-svg">
+                  <path d="m5 8 6 6"></path>
+                  <path d="m4 14 6-6 2-3"></path>
+                  <path d="M2 5h12"></path>
+                  <path d="M7 2h1"></path>
+                  <path d="m22 22-5-10-5 10"></path>
+                  <path d="M14 18h6"></path>
+                </svg>
+              </button>
+
+              <button type="button" aria-label="Dark mode" class="topbar-icon-button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="topbar-icon-svg">
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <section class="grid min-h-0 flex-1 grid-cols-[300px_1fr] gap-4">
+          <aside
+            class="flex min-h-0 flex-col rounded-lg border border-slate-900/12 bg-white/86 p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.75)]"
+          >
+            <div class="mb-3 rounded-md border border-slate-900/10 bg-slate-100/80 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.75)]">
+              <div class="grid grid-cols-2 gap-1">
+                <button
+                  id="tab-left-1"
+                  type="button"
+                  class="tab-button is-active rounded-md px-3 py-2 text-sm font-medium text-slate-800"
+                >
+                  Built-in Rules
+                </button>
+                <button
+                  id="tab-left-2"
+                  type="button"
+                  class="tab-button rounded-md px-3 py-2 text-sm font-medium text-slate-600"
+                >
+                  Custom Rules
+                </button>
+              </div>
+            </div>
+
+            <div class="min-h-0 flex-1 overflow-y-auto overflow-x-hidden [scrollbar-gutter:stable] pr-1">
+              <div id="tab-panel-1" class="tab-panel">
+                <details class="tree-node" open>
+                  <summary><label class="tree-group"><input type="checkbox" />System</label></summary>
+                  <ul>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" checked />Applications</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Logs</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Temp Files</label>
+                    </li>
+                  </ul>
+                </details>
+                <details class="tree-node">
+                  <summary><label class="tree-group"><input type="checkbox" />User</label></summary>
+                  <ul>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" checked />Downloads</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Desktop</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Caches</label>
+                    </li>
+                  </ul>
+                </details>
+                <details class="tree-node">
+                  <summary><label class="tree-group"><input type="checkbox" />Browsers</label></summary>
+                  <ul>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" checked />Chrome</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Edge</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Firefox</label>
+                    </li>
+                  </ul>
+                </details>
+              </div>
+
+              <div id="tab-panel-2" class="tab-panel hidden">
+                <details class="tree-node" open>
+                  <summary><label class="tree-group"><input type="checkbox" />Built-in Rules</label></summary>
+                  <ul>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" checked />Safe Cleanup</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Deep Cleanup</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Developer Mode</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" checked />Aggressive Logs</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Browser Session Data</label>
+                    </li>
+                  </ul>
+                </details>
+                <details class="tree-node">
+                  <summary><label class="tree-group"><input type="checkbox" />Custom Rules</label></summary>
+                  <ul>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Media Cache</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" checked />Project Artifacts</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Old Backups</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" checked />Virtual Machine Images</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Build Cache (Rust)</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Build Cache (Node)</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" checked />Container Layers</label>
+                    </li>
+                  </ul>
+                </details>
+                <details class="tree-node">
+                  <summary><label class="tree-group"><input type="checkbox" />Risk Profiles</label></summary>
+                  <ul>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Conservative</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" checked />Balanced</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Maximum Cleanup</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Include External Drives</label>
+                    </li>
+                  </ul>
+                </details>
+                <details class="tree-node">
+                  <summary><label class="tree-group"><input type="checkbox" />Scheduling</label></summary>
+                  <ul>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Daily at 02:00</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" checked />Weekly on Sunday</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Run on Startup</label>
+                    </li>
+                  </ul>
+                </details>
+                <details class="tree-node">
+                  <summary><label class="tree-group"><input type="checkbox" />File Types</label></summary>
+                  <ul>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" checked />.log</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" checked />.tmp</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />.bak</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />.cache</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />.dmp</label>
+                    </li>
+                  </ul>
+                </details>
+                <details class="tree-node">
+                  <summary><label class="tree-group"><input type="checkbox" />App Profiles</label></summary>
+                  <ul>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" checked />Xcode</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" checked />VS Code</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Docker Desktop</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Adobe Suite</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Figma</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Slack</label>
+                    </li>
+                  </ul>
+                </details>
+                <details class="tree-node">
+                  <summary><label class="tree-group"><input type="checkbox" />Safety Guards</label></summary>
+                  <ul>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" checked />Skip System Protected Paths</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" checked />Keep Last 3 Backups</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Require Confirmation for Large Files</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Skip Mounted Network Volumes</label>
+                    </li>
+                  </ul>
+                </details>
+                <details class="tree-node">
+                  <summary><label class="tree-group"><input type="checkbox" />Exclusions</label></summary>
+                  <ul>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Do Not Touch Screenshots</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Do Not Touch Downloads</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" checked />Preserve Project Workspaces</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" checked />Preserve Browser Profiles</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Preserve Desktop Files</label>
+                    </li>
+                  </ul>
+                </details>
+                <details class="tree-node">
+                  <summary><label class="tree-group"><input type="checkbox" />Thresholds</label></summary>
+                  <ul>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" checked />Minimum Size: 50 MB</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Minimum Age: 7 Days</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Minimum Age: 30 Days</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" checked />Include Empty Directories</label>
+                    </li>
+                  </ul>
+                </details>
+                <details class="tree-node">
+                  <summary><label class="tree-group"><input type="checkbox" />Report Options</label></summary>
+                  <ul>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" checked />Generate HTML Report</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Generate JSON Report</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Open Report After Clean</label>
+                    </li>
+                    <li>
+                      <label class="tree-leaf"><input type="checkbox" />Upload Report to Cloud</label>
+                    </li>
+                  </ul>
+                </details>
+              </div>
+            </div>
+          </aside>
+
+          <section
+            class="flex min-h-0 flex-col rounded-lg border border-slate-900/12 bg-white/86 shadow-[inset_0_1px_0_rgba(255,255,255,0.75)]"
+          >
+            <div
+              class="result-header grid grid-cols-[1.5fr_1fr_120px] border-b border-slate-900/10 px-4 py-3 text-xs font-semibold uppercase tracking-[0.08em] text-slate-500"
+            >
+              <span></span>
+              <span>Path</span>
+              <span>Category</span>
+              <span>Size</span>
+              <span></span>
+            </div>
+
+            <div class="min-h-0 flex-1 overflow-auto">
+              <div id="result-list" class="result-list">
+                <div class="grid grid-cols-[1.5fr_1fr_120px] px-4 py-3 text-sm text-slate-700">
+                  <span>/Users/demo/Library/Caches/AppA</span>
+                  <span>Cache</span>
+                  <span>124 MB</span>
+                </div>
+                <div class="grid grid-cols-[1.5fr_1fr_120px] px-4 py-3 text-sm text-slate-700">
+                  <span>/Users/demo/Downloads/archive-old.zip</span>
+                  <span>Download</span>
+                  <span>912 MB</span>
+                </div>
+                <div class="grid grid-cols-[1.5fr_1fr_120px] px-4 py-3 text-sm text-slate-700">
+                  <span>/Users/demo/Library/Logs/renderer.log</span>
+                  <span>Log</span>
+                  <span>36 MB</span>
+                </div>
+                <div class="grid grid-cols-[1.5fr_1fr_120px] px-4 py-3 text-sm text-slate-700">
+                  <span>/Users/demo/.cache/npm</span>
+                  <span>Package</span>
+                  <span>278 MB</span>
+                </div>
+                <div class="grid grid-cols-[1.5fr_1fr_120px] px-4 py-3 text-sm text-slate-700">
+                  <span>/Users/demo/Library/Caches/WebKit</span>
+                  <span>Cache</span>
+                  <span>143 MB</span>
+                </div>
+                <div class="grid grid-cols-[1.5fr_1fr_120px] px-4 py-3 text-sm text-slate-700">
+                  <span>/Users/demo/Desktop/old-report.pdf</span>
+                  <span>Document</span>
+                  <span>22 MB</span>
+                </div>
+                <div class="grid grid-cols-[1.5fr_1fr_120px] px-4 py-3 text-sm text-slate-700">
+                  <span>/Users/demo/Library/Caches/AppB/session.tmp</span>
+                  <span>Temp</span>
+                  <span>67 MB</span>
+                </div>
+                <div class="grid grid-cols-[1.5fr_1fr_120px] px-4 py-3 text-sm text-slate-700">
+                  <span>/Users/demo/Movies/render-preview.mov</span>
+                  <span>Media</span>
+                  <span>1.2 GB</span>
+                </div>
+                <div class="grid grid-cols-[1.5fr_1fr_120px] px-4 py-3 text-sm text-slate-700">
+                  <span>/Users/demo/Library/Caches/Code/User/workspaceStorage</span>
+                  <span>IDE</span>
+                  <span>301 MB</span>
+                </div>
+                <div class="grid grid-cols-[1.5fr_1fr_120px] px-4 py-3 text-sm text-slate-700">
+                  <span>/Users/demo/Documents/old-invoices-2021</span>
+                  <span>Archive</span>
+                  <span>184 MB</span>
+                </div>
+                <div class="grid grid-cols-[1.5fr_1fr_120px] px-4 py-3 text-sm text-slate-700">
+                  <span>/Users/demo/Library/Application Support/Slack/Cache</span>
+                  <span>App Cache</span>
+                  <span>509 MB</span>
+                </div>
+                <div class="grid grid-cols-[1.5fr_1fr_120px] px-4 py-3 text-sm text-slate-700">
+                  <span>/Users/demo/.cargo/registry/cache</span>
+                  <span>Developer</span>
+                  <span>1.8 GB</span>
+                </div>
+                <div class="grid grid-cols-[1.5fr_1fr_120px] px-4 py-3 text-sm text-slate-700">
+                  <span>/Users/demo/.npm/_cacache</span>
+                  <span>Developer</span>
+                  <span>742 MB</span>
+                </div>
+                <div class="grid grid-cols-[1.5fr_1fr_120px] px-4 py-3 text-sm text-slate-700">
+                  <span>/Users/demo/Library/Containers/com.apple.mail/Data/Library/Logs</span>
+                  <span>Log</span>
+                  <span>88 MB</span>
+                </div>
+                <div class="grid grid-cols-[1.5fr_1fr_120px] px-4 py-3 text-sm text-slate-700">
+                  <span>/Users/demo/Library/Caches/com.apple.Safari/WebKitCache</span>
+                  <span>Browser</span>
+                  <span>417 MB</span>
+                </div>
+                <div class="grid grid-cols-[1.5fr_1fr_120px] px-4 py-3 text-sm text-slate-700">
+                  <span>/Users/demo/Pictures/duplicates-set-a</span>
+                  <span>Media</span>
+                  <span>2.3 GB</span>
+                </div>
+                <div class="grid grid-cols-[1.5fr_1fr_120px] px-4 py-3 text-sm text-slate-700">
+                  <span>/Users/demo/Library/Group Containers/group.com.apple.notes/Temp</span>
+                  <span>Temp</span>
+                  <span>129 MB</span>
+                </div>
+                <div class="grid grid-cols-[1.5fr_1fr_120px] px-4 py-3 text-sm text-slate-700">
+                  <span>/Users/demo/Developer/Xcode/DerivedData</span>
+                  <span>Developer</span>
+                  <span>3.4 GB</span>
+                </div>
+                <div class="grid grid-cols-[1.5fr_1fr_120px] px-4 py-3 text-sm text-slate-700">
+                  <span>/Users/demo/Library/Caches/Homebrew</span>
+                  <span>Package</span>
+                  <span>611 MB</span>
+                </div>
+                <div class="grid grid-cols-[1.5fr_1fr_120px] px-4 py-3 text-sm text-slate-700">
+                  <span>/Users/demo/.local/share/Trash/files</span>
+                  <span>Trash</span>
+                  <span>956 MB</span>
+                </div>
+                <div class="grid grid-cols-[1.5fr_1fr_120px] px-4 py-3 text-sm text-slate-700">
+                  <span>/Users/demo/Library/Logs/DiagnosticReports</span>
+                  <span>Crash Report</span>
+                  <span>73 MB</span>
+                </div>
+                <div class="grid grid-cols-[1.5fr_1fr_120px] px-4 py-3 text-sm text-slate-700">
+                  <span>/Users/demo/.cache/pip</span>
+                  <span>Package</span>
+                  <span>268 MB</span>
+                </div>
+                <div class="grid grid-cols-[1.5fr_1fr_120px] px-4 py-3 text-sm text-slate-700">
+                  <span>/Users/demo/Library/Application Support/Code/Cache</span>
+                  <span>IDE</span>
+                  <span>387 MB</span>
+                </div>
+                <div class="grid grid-cols-[1.5fr_1fr_120px] px-4 py-3 text-sm text-slate-700">
+                  <span>/Users/demo/Movies/render-cache</span>
+                  <span>Media Cache</span>
+                  <span>5.1 GB</span>
+                </div>
+                <div class="grid grid-cols-[1.5fr_1fr_120px] px-4 py-3 text-sm text-slate-700">
+                  <span>/Users/demo/Library/Caches/TemporaryItems</span>
+                  <span>Temp</span>
+                  <span>204 MB</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="task-progress" class="hidden border-t border-slate-900/10 px-4 py-2">
+              <div class="progress-track">
+                <div id="task-progress-bar" class="progress-fill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-slate-900/10 px-4 py-3">
+              <button id="btn-exit-bottom" type="button" class="action-button">
+                Exit
+              </button>
+
+              <div class="flex items-center gap-3">
+                <button
+                  id="btn-scan"
+                  type="button"
+                  class="action-button"
+                >
+                  Scan
+                </button>
+                <button
+                  id="btn-clean"
+                  type="button"
+                  class="action-button action-button-primary"
+                >
+                  Clean
+                </button>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div
+      id="exit-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/30 backdrop-blur-[1px]"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="exit-modal-title"
+    >
+      <div class="w-[420px] rounded-xl border border-slate-900/15 bg-white p-5 shadow-[0_20px_45px_rgba(15,23,42,0.26)]">
+        <h2 id="exit-modal-title" class="mb-2 text-base font-semibold text-slate-900">Exit Deep Cleaner?</h2>
+        <p class="mb-5 text-sm text-slate-600">Are you sure you want to quit now?</p>
+        <div class="flex items-center justify-end gap-2">
+          <button id="exit-modal-cancel" type="button" class="action-button">Cancel</button>
+          <button id="exit-modal-confirm" type="button" class="action-button action-button-primary">Exit</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
